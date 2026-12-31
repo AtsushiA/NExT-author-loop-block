@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<ruleset name="NExT Author Loop Block">
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<file>./next-author-loop-block.php</file>
+	<file>./includes</file>
+	<file>./src</file>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.4"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="next-author-loop-block"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="next_author_loop"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

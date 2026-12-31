@@ -1,0 +1,23 @@
+{
+	"name": "next-author-loop-block",
+	"version": "0.1.0",
+	"description": "Display a list of the site's authors with freely arranged blocks.",
+	"author": "NExT-Season",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"format": "wp-scripts format src",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style 'src/**/*.scss'",
+		"env": "wp-env",
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/NExT-author-loop-block vendor/bin/phpunit"
+	},
+	"devDependencies": {
+		"@babel/plugin-transform-react-jsx": "^7.25.0",
+		"@babel/runtime": "^8.1.8",
+		"@wordpress/env": "^10.14.0",
+		"@wordpress/scripts": "^30.15.0"
+	}
+}

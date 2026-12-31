@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "version": "0.1.0",
+  "category": "theme",
+  "name": "next/author-archive-link",
+  "title": "Author Archive Link",
+  "icon": "admin-links",
+  "description": "Links to the posts of an author.",
+  "attributes": {
+    "text": {
+      "type": "string"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "ancestor": [
+    "next/author-template"
+  ],
+  "usesContext": [
+    "next/authorId",
+    "next/authorPostCount"
+  ],
+  "render": "file:./render.php",
+  "textdomain": "next-author-loop-block",
+  "editorScript": "file:./index.js"
+}

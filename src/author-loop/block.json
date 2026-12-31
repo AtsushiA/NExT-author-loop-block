@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "0.1.0",
+	"category": "theme",
+	"name": "next/author-loop",
+	"title": "Author Loop",
+	"icon": "groups",
+	"description": "Displays the authors of the site with the blocks you arrange inside.",
+	"keywords": [ "author", "user", "profile" ],
+	"attributes": {
+		"orderBy": {
+			"type": "string",
+			"enum": [ "id", "name", "postCount" ],
+			"default": "postCount"
+		},
+		"order": {
+			"type": "string",
+			"enum": [ "asc", "desc" ],
+			"default": "desc"
+		},
+		"roles": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			},
+			"default": []
+		},
+		"includeWithoutPosts": {
+			"type": "boolean",
+			"default": false
+		},
+		"excludeUsers": {
+			"type": "array",
+			"items": {
+				"type": "integer"
+			},
+			"default": []
+		}
+	},
+	"providesContext": {
+		"next/authorOrderBy": "orderBy",
+		"next/authorOrder": "order",
+		"next/authorRoles": "roles",
+		"next/authorIncludeWithoutPosts": "includeWithoutPosts",
+		"next/authorExclude": "excludeUsers"
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"color": {
+			"gradients": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"textdomain": "next-author-loop-block",
+	"editorScript": "file:./index.js"
+}

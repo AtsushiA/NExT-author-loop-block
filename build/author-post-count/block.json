@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "version": "0.1.0",
+  "category": "theme",
+  "name": "next/author-post-count",
+  "title": "Author Post Count",
+  "icon": "editor-ol",
+  "description": "Displays the number of published posts of an author.",
+  "attributes": {
+    "prefix": {
+      "type": "string"
+    },
+    "suffix": {
+      "type": "string"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "ancestor": [
+    "next/author-template"
+  ],
+  "usesContext": [
+    "next/authorId",
+    "next/authorPostCount"
+  ],
+  "render": "file:./render.php",
+  "textdomain": "next-author-loop-block",
+  "editorScript": "file:./index.js"
+}

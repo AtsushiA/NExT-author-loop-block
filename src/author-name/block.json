@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"version": "0.1.0",
+	"category": "theme",
+	"name": "next/author-name",
+	"title": "Author Name",
+	"icon": "nametag",
+	"description": "Displays the name of an author in the loop.",
+	"attributes": {
+		"tagName": {
+			"type": "string",
+			"enum": [ "h2", "h3", "h4", "h5", "h6", "p", "div" ],
+			"default": "h3"
+		},
+		"isLink": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"gradients": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"ancestor": [ "next/author-template" ],
+	"usesContext": [ "next/authorId", "next/authorPostCount" ],
+	"render": "file:./render.php",
+	"textdomain": "next-author-loop-block",
+	"editorScript": "file:./index.js"
+}

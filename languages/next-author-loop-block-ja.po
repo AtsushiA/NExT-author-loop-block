@@ -1,0 +1,309 @@
+# Copyright (C) 2026 NExT-Season
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: NExT Author Loop Block 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/NExT-author-loop-block\n"
+"Last-Translator: NExT-Season\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-31T01:12:07+00:00\n"
+"PO-Revision-Date: 2026-12-31 00:00+0900\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: next-author-loop-block\n"
+
+#. Plugin Name of the plugin
+#: next-author-loop-block.php
+msgid "NExT Author Loop Block"
+msgstr "NExT Author Loop Block"
+
+#. Plugin URI of the plugin
+#: next-author-loop-block.php
+msgid "https://github.com/AtsushiA/NExT-author-loop-block"
+msgstr "https://github.com/AtsushiA/NExT-author-loop-block"
+
+#. Description of the plugin
+#: next-author-loop-block.php
+msgid "Display a list of the site's authors with freely arranged blocks, like a Query Loop for users."
+msgstr "サイトの投稿者を、クエリーループのようにブロックを自由に配置して一覧表示します。"
+
+#. Author of the plugin
+#: next-author-loop-block.php
+msgid "NExT-Season"
+msgstr "NExT-Season"
+
+#: build/author-archive-link/render.php:27
+#: build/author-archive-link/index.js:1
+msgid "View posts"
+msgstr "記事一覧"
+
+#. translators: 1: Author name, 2: Link text.
+#: build/author-archive-link/render.php:32
+#: build/author-archive-link/index.js:2
+#, php-format,js-format
+msgid "%2$s by %1$s"
+msgstr "%1$sの%2$s"
+
+#. translators: %s: Number of posts.
+#: build/author-post-count/render.php:28
+#: build/author-post-count/index.js:2
+#, php-format,js-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] "%s件"
+
+#: includes/rest-api.php:97
+msgid "Sorry, you are not allowed to filter users by role."
+msgstr "権限によるユーザーの絞り込みは許可されていません。"
+
+#: build/author-archive-link/index.js:1
+#: build/author-avatar/index.js:1
+#: build/author-loop/index.js:1
+#: build/author-name/index.js:1
+#: build/author-post-count/index.js:2
+msgid "Settings"
+msgstr "設定"
+
+#: build/author-archive-link/index.js:1
+msgid "Link text"
+msgstr "リンクテキスト"
+
+#: build/author-archive-link/index.js:2
+msgid "This author has no published posts."
+msgstr "このオーサーには公開済みの記事がありません。"
+
+#: build/author-avatar/index.js:1
+msgid "Size (px)"
+msgstr "サイズ (px)"
+
+#: build/author-avatar/index.js:1
+#: build/author-name/index.js:1
+msgid "Link to the author’s posts"
+msgstr "記事一覧へリンクする"
+
+#: build/author-avatar/index.js:1
+msgid "No avatar"
+msgstr "アバターなし"
+
+#: build/author-biography/index.js:1
+msgid "This author has no biographical info."
+msgstr "このオーサーのプロフィール情報は未入力です。"
+
+#: build/author-loop/index.js:1
+msgid "Users to hide"
+msgstr "非表示ユーザー"
+
+#: build/author-loop/index.js:1
+msgid "Roles to display"
+msgstr "表示する権限"
+
+#: build/author-loop/index.js:1
+msgid "You need permission to list users (list_users) to change the role filter."
+msgstr "権限による絞り込みを変更するには、ユーザー一覧を表示できる権限（list_users）が必要です。"
+
+#: build/author-loop/index.js:1
+msgid "All roles except subscribers are displayed."
+msgstr "購読者を除くすべての権限を表示します。"
+
+#: build/author-loop/index.js:1
+msgid "Show users without posts"
+msgstr "記事のないユーザーも表示する"
+
+#: build/author-loop/index.js:1
+msgid "Select the roles to display first."
+msgstr "先に表示する権限を選択してください。"
+
+#: build/author-loop/index.js:1
+msgid "The names and profiles of users with the selected roles are published even if they have no posts."
+msgstr "選択した権限のユーザーは、記事がなくても名前とプロフィールが公開されます。"
+
+#: build/author-loop/index.js:1
+msgid "Order by"
+msgstr "並び順"
+
+#: build/author-loop/index.js:1
+msgid "Most posts first"
+msgstr "記事数の多い順"
+
+#: build/author-loop/index.js:1
+msgid "Fewest posts first"
+msgstr "記事数の少ない順"
+
+#: build/author-loop/index.js:1
+msgid "Name (ascending)"
+msgstr "名前（昇順）"
+
+#: build/author-loop/index.js:1
+msgid "Name (descending)"
+msgstr "名前（降順）"
+
+#: build/author-loop/index.js:1
+msgid "Author ID (ascending)"
+msgstr "オーサー ID（昇順）"
+
+#: build/author-loop/index.js:1
+msgid "Author ID (descending)"
+msgstr "オーサー ID（降順）"
+
+#: build/author-name/index.js:1
+msgid "Author Name"
+msgstr "オーサー名"
+
+#: build/author-name/index.js:1
+msgid "HTML element"
+msgstr "HTML 要素"
+
+#: build/author-post-count/index.js:2
+msgid "Text before the number"
+msgstr "記事数の前のテキスト"
+
+#: build/author-post-count/index.js:2
+msgid "Text after the number"
+msgstr "記事数の後ろのテキスト"
+
+#: build/author-post-count/index.js:2
+msgid "Show the number only"
+msgstr "数字だけを表示"
+
+#: build/author-post-count/index.js:2
+msgid "Reset to default"
+msgstr "初期値に戻す"
+
+#: build/author-template/index.js:1
+msgid "The authors could not be loaded."
+msgstr "オーサーを読み込めませんでした。"
+
+#: build/author-template/index.js:1
+msgid "The role filter is not applied to this preview. It is applied to the published page."
+msgstr "権限による絞り込みはプレビューに反映されません。公開ページには反映されます。"
+
+#: build/author-template/index.js:1
+msgid "Users without posts are not shown in this preview. They are shown on the published page."
+msgstr "記事のないユーザーはプレビューに表示されません。公開ページには表示されます。"
+
+#. translators: 1: Number of matching authors, 2: Number of displayed authors.
+#: build/author-template/index.js:2
+#, js-format
+msgid "Showing the first %2$d of %1$d matching authors."
+msgstr "対象の %1$d 人のうち、先頭の %2$d 人を表示しています。"
+
+#: build/author-template/index.js:2
+msgid "There are no authors to display."
+msgstr "表示できるオーサーがいません。"
+
+#: build/author-template/index.js:2
+msgid "An author loop cannot be placed inside another author loop."
+msgstr "オーサー一覧の中に、別のオーサー一覧は配置できません。"
+
+#: build/author-template/index.js:2
+msgid "Layout"
+msgstr "レイアウト"
+
+#: build/author-template/index.js:2
+msgid "Display as"
+msgstr "表示形式"
+
+#: build/author-template/index.js:2
+msgid "List"
+msgstr "リスト"
+
+#: build/author-template/index.js:2
+msgid "Grid"
+msgstr "グリッド"
+
+#: build/author-template/index.js:2
+msgid "Columns"
+msgstr "列数"
+
+#: build/author-template/index.js:2
+msgid "Narrow screens use fewer columns."
+msgstr "狭い画面では列数が少なくなります。"
+
+#: build/author-archive-link/block.json
+msgctxt "block title"
+msgid "Author Archive Link"
+msgstr "オーサーの記事一覧リンク"
+
+#: build/author-archive-link/block.json
+msgctxt "block description"
+msgid "Links to the posts of an author."
+msgstr "オーサーの記事一覧へのリンクを表示します。"
+
+#: build/author-avatar/block.json
+msgctxt "block title"
+msgid "Author Avatar"
+msgstr "オーサーのアバター"
+
+#: build/author-avatar/block.json
+msgctxt "block description"
+msgid "Displays the avatar of an author in the loop."
+msgstr "一覧内のオーサーのアバターを表示します。"
+
+#: build/author-biography/block.json
+msgctxt "block title"
+msgid "Author Biography"
+msgstr "オーサーのプロフィール"
+
+#: build/author-biography/block.json
+msgctxt "block description"
+msgid "Displays the biographical info of an author."
+msgstr "オーサーのプロフィール情報を表示します。"
+
+#: build/author-loop/block.json
+msgctxt "block title"
+msgid "Author Loop"
+msgstr "オーサー一覧"
+
+#: build/author-loop/block.json
+msgctxt "block description"
+msgid "Displays the authors of the site with the blocks you arrange inside."
+msgstr "サイトの投稿者を、中に配置したブロックで一覧表示します。"
+
+#: build/author-loop/block.json
+msgctxt "block keyword"
+msgid "author"
+msgstr "投稿者"
+
+#: build/author-loop/block.json
+msgctxt "block keyword"
+msgid "user"
+msgstr "ユーザー"
+
+#: build/author-loop/block.json
+msgctxt "block keyword"
+msgid "profile"
+msgstr "プロフィール"
+
+#: build/author-name/block.json
+msgctxt "block title"
+msgid "Author Name"
+msgstr "オーサー名"
+
+#: build/author-name/block.json
+msgctxt "block description"
+msgid "Displays the name of an author in the loop."
+msgstr "一覧内のオーサーの名前を表示します。"
+
+#: build/author-post-count/block.json
+msgctxt "block title"
+msgid "Author Post Count"
+msgstr "オーサーの記事数"
+
+#: build/author-post-count/block.json
+msgctxt "block description"
+msgid "Displays the number of published posts of an author."
+msgstr "オーサーの公開済み記事数を表示します。"
+
+#: build/author-template/block.json
+msgctxt "block title"
+msgid "Author Template"
+msgstr "オーサーテンプレート"
+
+#: build/author-template/block.json
+msgctxt "block description"
+msgid "Repeats the blocks inside once per author."
+msgstr "中のブロックをオーサーの人数分くり返します。"

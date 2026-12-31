@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "version": "0.1.0",
+  "category": "theme",
+  "name": "next/author-biography",
+  "title": "Author Biography",
+  "icon": "text",
+  "description": "Displays the biographical info of an author.",
+  "supports": {
+    "html": false,
+    "color": {
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "ancestor": [
+    "next/author-template"
+  ],
+  "usesContext": [
+    "next/authorId",
+    "next/authorPostCount"
+  ],
+  "render": "file:./render.php",
+  "textdomain": "next-author-loop-block",
+  "editorScript": "file:./index.js"
+}
