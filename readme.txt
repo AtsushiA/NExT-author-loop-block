@@ -1,5 +1,5 @@
 === NExT Author Loop Block ===
-Contributors: nextseason
+Contributors: next-season
 Tags: block, author, user, profile, loop
 Requires at least: 6.4
 Tested up to: 7.2

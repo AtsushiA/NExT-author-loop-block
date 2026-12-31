@@ -1,0 +1,39 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/post.php?post=1000&action=edit",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "setSiteLanguage",
+			"language": "ja"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/AtsushiA/NExT-author-loop-block",
+				"ref": "main",
+				"refType": "branch"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "NExT-author-loop-block"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\nwp_set_current_user( 1 );\n\n$authors = array(\n\t'yamada' => array( '山田 太郎', 'author', 5, '旅行と食べ物について書いています。' ),\n\t'suzuki' => array( '鈴木 花子', 'editor', 3, '編集長です。\n\nコーヒーが好きです。' ),\n\t'sato' => array( '佐藤 次郎', 'author', 2, '' ),\n\t'tanaka' => array( '田中 さくら', 'author', 0, 'まだ記事を公開していません。' ),\n);\n\nforeach ( $authors as $login => $author ) {\n\t$user_id = wp_insert_user(\n\t\tarray(\n\t\t\t'user_login'   => $login,\n\t\t\t'user_pass'    => wp_generate_password(),\n\t\t\t'user_email'   => $login . '@example.com',\n\t\t\t'display_name' => $author[0],\n\t\t\t'description'  => $author[3],\n\t\t\t'role'         => $author[1],\n\t\t)\n\t);\n\tfor ( $i = 1; $i <= $author[2]; $i++ ) {\n\t\twp_insert_post(\n\t\t\tarray(\n\t\t\t\t'post_author'  => $user_id,\n\t\t\t\t'post_status'  => 'publish',\n\t\t\t\t'post_title'   => sprintf( '%1$sの記事 %2$d', $author[0], $i ),\n\t\t\t\t'post_content' => '<!-- wp:paragraph --><p>デモ用の記事です。</p><!-- /wp:paragraph -->',\n\t\t\t)\n\t\t);\n\t}\n}\n\nwp_insert_post(\n\tarray(\n\t\t'import_id'    => 1000,\n\t\t'post_type'    => 'page',\n\t\t'post_status'  => 'publish',\n\t\t'post_title'   => '投稿者一覧',\n\t\t'post_content' => '<!-- wp:next/author-loop {\"align\":\"wide\"} --><div class=\"wp-block-next-author-loop alignwide\"><!-- wp:next/author-template {\"layoutType\":\"grid\",\"columns\":3} --><!-- wp:next/author-avatar /--><!-- wp:next/author-name /--><!-- wp:next/author-post-count /--><!-- wp:next/author-biography /--><!-- wp:next/author-archive-link /--><!-- /wp:next/author-template --></div><!-- /wp:next/author-loop -->',\n\t)\n);\n\n// Skip the welcome guide of the editor.\nupdate_user_meta(\n\t1,\n\t$GLOBALS['wpdb']->get_blog_prefix() . 'persisted_preferences',\n\tarray(\n\t\t'core/edit-post' => array( 'welcomeGuide' => false ),\n\t\t'_modified'      => gmdate( 'c' ),\n\t)\n);\n"
+		}
+	]
+}
