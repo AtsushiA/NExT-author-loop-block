@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+vendor/
+
+# wp-env
+.wp-env.override.json
+
+# Test cache
+.phpunit.result.cache
+test-results/
+playwright-report/
+
+# Build artifacts are committed for WordPress plugin distribution
+# build/
+
+# Plugin zip
+*.zip
+
+# Logs
+*.log
+
+# Local env files
+.env
+.env.local
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
