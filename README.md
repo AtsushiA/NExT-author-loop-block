@@ -93,6 +93,12 @@ npm run test:php      # PHPUnit
 
 `npm run test:php` は、プラグインのフォルダー名が `NExT-author-loop-block` であることを前提にしています。
 
+### CIとリリース
+
+- `main` へのpushとプルリクエストで、コード規約、PHPUnit（WordPress 6.4 / 最新、PHP 7.4〜8.4）、JavaScriptのLintとビルド、Plugin Checkを実行します
+- `build/` はコミットの対象です。`src/` を変更したら、`npm run build` の結果も一緒にコミットしてください
+- プラグイン本体の `Version` と `readme.txt` の `Stable tag` を更新し、同じ番号のタグ（例: `0.1.0`）をpushすると、配布用のzipを添付したリリースが作成されます
+
 ### ディレクトリ構成
 
 ```

@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# GITHUB_TOKEN は読み取り専用で十分（どのジョブも書き込みを必要としない）。
+permissions:
+  contents: read
+
+jobs:
+  phpcs:
+    name: phpcs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - run: composer install --no-interaction
+      - run: composer run phpcs
+
+  phpunit:
+    name: "PHPUnit (WP ${{ matrix.wp }} / PHP ${{ matrix.php }})"
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          # MYSQL_DATABASE は指定しない: DB が既にあると install-wp-tests.sh が
+          # 再作成の確認待ちになり、CI が止まる。
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    strategy:
+      fail-fast: false
+      matrix:
+        # 動作環境の下限（WordPress 6.4 / PHP 7.4）と最新を確認する。
+        include:
+          - wp: latest
+            php: '8.4'
+          - wp: latest
+            php: '8.3'
+          - wp: latest
+            php: '7.4'
+          - wp: '6.4'
+            php: '7.4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+          extensions: mysqli
+      - name: Install Composer dependencies
+        run: composer install --no-interaction
+      - name: Install WordPress test suite
+        # 引数: <db-name> <db-user> <db-pass> <db-host> <wp-version>
+        run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }}
+      - name: Run PHPUnit
+        env:
+          WP_TESTS_DIR: /tmp/wordpress-tests-lib
+        run: vendor/bin/phpunit
+
+  js:
+    name: JS build & lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run build
+      # build/ はコミットして配布し、Playground もそのまま読み込む。
+      - name: The committed build is up to date
+        run: |
+          if [ -n "$(git status --porcelain -- build)" ]; then
+            echo "::error::build/ is out of date. Run 'npm run build' and commit the result."
+            git status --short -- build
+            exit 1
+          fi
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # リリース用 zip と同じ内容を、テキストドメインと同じ名前のフォルダーで確認する。
+      - name: Build the plugin directory
+        run: |
+          mkdir -p dist
+          rsync -a --exclude-from=.distignore ./ dist/next-author-loop-block/
+          find dist/next-author-loop-block -type f | sort
+          # 残すと、リポジトリ自体も 2 つ目のプラグインとして有効化される。
+          rm .wp-env.json
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/next-author-loop-block
+          slug: next-author-loop-block
+          ignore-warnings: true
+          categories: |
+            general
+            plugin_repo
+            performance
+            accessibility
+            security

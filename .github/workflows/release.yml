@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+env:
+  # zip 内のフォルダー名。リポジトリ名とそろえる。
+  PLUGIN_DIR: NExT-author-loop-block
+  MAIN_FILE: next-author-loop-block.php
+  TAG_VERSION: ${{ github.ref_name }}
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify version in plugin header and readme.txt
+        run: |
+          HEADER_VERSION=$(grep -oP '^\s*\*\s*Version:\s*\K[0-9]+\.[0-9]+\.[0-9]+' "$MAIN_FILE")
+          STABLE_TAG=$(grep -oP '^Stable tag:\s*\K[0-9]+\.[0-9]+\.[0-9]+' readme.txt)
+          if [ "$HEADER_VERSION" != "$TAG_VERSION" ] || [ "$STABLE_TAG" != "$TAG_VERSION" ]; then
+            echo "::error::Tag version ($TAG_VERSION) does not match the plugin header ($HEADER_VERSION) or the Stable tag of readme.txt ($STABLE_TAG)"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          check-latest: true
+          cache: npm
+
+      - name: Build assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Create plugin zip
+        run: |
+          mkdir -p dist
+          rsync -a --exclude-from=.distignore ./ "dist/${PLUGIN_DIR}/"
+          cd dist
+          zip -rq "../${PLUGIN_DIR}-${TAG_VERSION}.zip" "$PLUGIN_DIR"
+          unzip -l "../${PLUGIN_DIR}-${TAG_VERSION}.zip"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: ${{ env.PLUGIN_DIR }}-${{ env.TAG_VERSION }}.zip
+          generate_release_notes: true

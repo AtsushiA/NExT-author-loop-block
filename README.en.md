@@ -93,6 +93,12 @@ npm run test:php      # PHPUnit
 
 `npm run test:php` expects the plugin folder to be named `NExT-author-loop-block`.
 
+### CI and releases
+
+- Pushes to `main` and pull requests run the coding standards, PHPUnit (WordPress 6.4 / latest, PHP 7.4 to 8.4), the JavaScript lint and build, and Plugin Check
+- `build/` is committed. When you change `src/`, commit the result of `npm run build` too
+- To release, update `Version` in the main plugin file and `Stable tag` in `readme.txt`, then push a tag with the same number (e.g. `0.1.0`). This creates a release with the plugin zip attached
+
 ### Directory structure
 
 ```
